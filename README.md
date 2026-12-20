@@ -14,7 +14,7 @@ Next.js 15 (App Router, Server Actions) · TypeScript (strict) · Tailwind CSS 4
 ```bash
 npm install                    # also generates the Prisma client
 cp .env.example .env           # fill in DATABASE_URL, DIRECT_URL, AUTH_SECRET, ADMIN_EMAIL, ADMIN_PASSWORD
-npx prisma migrate dev --name init   # first time only: creates the tables and the migration files (commit them)
+npm run db:push               # creates the tables
 npm run db:seed                # admin user + starting content from the CV
 npm run dev                    # http://localhost:3000 → /ar ; admin at /admin
 ```
@@ -27,7 +27,8 @@ Without a database the public pages still render from the built-in defaults, whi
 |---|---|
 | `npm run dev` / `build` / `start` | Develop, build (runs `prisma generate` first), serve |
 | `npm run typecheck` / `lint` | TypeScript and ESLint |
-| `npm run db:migrate` | Create and apply a migration after editing `prisma/schema.prisma` |
+| `npm run db:push` | Create or update the tables from `prisma/schema.prisma` |
+| `npm run db:migrate` | Versioned migrations instead of `db:push` (optional) |
 | `npm run db:deploy` | Apply committed migrations (production) |
 | `npm run db:seed` | Seed admin + content. Safe to re-run: never overwrites dashboard edits |
 | `npm run seed:ai-copy -- --mode translate --keys home. --dry-run` | AI translate/polish copy into the CMS. See `scripts/generate-ai-copy.ts` |

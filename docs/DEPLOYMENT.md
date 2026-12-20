@@ -13,17 +13,18 @@
 ```bash
 cp .env.example .env              # fill in the Supabase values, AUTH_SECRET, ADMIN_EMAIL, ADMIN_PASSWORD
 npm install
-npx prisma migrate dev --name init   # creates the tables in Supabase and prisma/migrations/
-git add prisma/migrations && git commit -m "Initial migration" && git push
+npm run db:push                   # creates all tables in Supabase from prisma/schema.prisma
 npm run db:seed                   # admin user + starting content
 ```
+
+`db:push` is the simplest way to create and later update the tables. If you prefer versioned migrations, switch to `npx prisma migrate dev` (needs permission to create a temporary shadow database) and commit `prisma/migrations/`.
 
 ## 3. Vercel
 
 1. Import the GitHub repository. Framework: Next.js. Build command: default (`npm run build`, which runs `prisma generate`).
 2. Environment variables (Production and Preview): `DATABASE_URL`, `DIRECT_URL`, `AUTH_SECRET`, `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `SUPABASE_STORAGE_BUCKET`. `ADMIN_*` and `AI_*` are only needed where you run the seed or the AI script.
 3. Deploy, then add the domain `abdulrahmanwali.com` (and `www` redirecting to it) under **Domains**, and point DNS as Vercel shows. HTTPS is automatic.
-4. Optional but recommended: set the build command to `npm run db:deploy && npm run build` so committed migrations are applied on each production deploy.
+4. After you change `prisma/schema.prisma`, run `npm run db:push` from your computer before deploying.
 
 ## 4. After the first deploy
 

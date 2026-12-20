@@ -12,7 +12,8 @@
     "db:migrate": "prisma migrate dev",
     "db:deploy": "prisma migrate deploy",
     "db:seed": "prisma db seed",
-    "seed:ai-copy": "tsx scripts/generate-ai-copy.ts"
+    "seed:ai-copy": "tsx scripts/generate-ai-copy.ts",
+    "db:push": "prisma db push"
   },
   "dependencies": {
     "@prisma/adapter-pg": "^7.10.1",
@@ -47,5 +48,8 @@
     "tailwindcss": "^4",
     "tsx": "^4.23.16",
     "typescript": "^5"
+  },
+  "engines": {
+    "node": ">=20.9"
   }
 }
