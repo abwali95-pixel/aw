@@ -1,36 +1,49 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# abdulrahmanwali.com
 
-## Getting Started
+Bilingual (Arabic first, English) personal-brand site for **Abdulrahman Wali, B2B Sales Architect & Commercial Educator**, with a full admin dashboard where every piece of content, SEO setting and analytic is managed.
 
-First, run the development server:
+- **Public site:** home, about, services, sales assessments, tools hub with a pipeline calculator and invoice requests, blog, and the Contact Orbit. Light and dark themes, RTL and LTR.
+- **Admin (`/admin`):** dashboard, analytics, inbox, text & labels, page content, profile/photo/CV, media library, assessments builder and talent vault, tools hub and invoices, blog, SEO center, settings.
+
+## Stack
+
+Next.js 15 (App Router, Server Actions) · TypeScript (strict) · Tailwind CSS 4 · Prisma 7 + PostgreSQL (Supabase) · Auth.js v5 (credentials, JWT) · Zod · Recharts · Lucide. Fonts are self-hosted (Inter, IBM Plex Sans Arabic).
+
+## Quick start
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install                    # also generates the Prisma client
+cp .env.example .env           # fill in DATABASE_URL, DIRECT_URL, AUTH_SECRET, ADMIN_EMAIL, ADMIN_PASSWORD
+npx prisma migrate dev --name init   # first time only: creates the tables and the migration files (commit them)
+npm run db:seed                # admin user + starting content from the CV
+npm run dev                    # http://localhost:3000 → /ar ; admin at /admin
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Without a database the public pages still render from the built-in defaults, which is handy for design work. Forms, the assessment and the admin need the database.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Command | What it does |
+|---|---|
+| `npm run dev` / `build` / `start` | Develop, build (runs `prisma generate` first), serve |
+| `npm run typecheck` / `lint` | TypeScript and ESLint |
+| `npm run db:migrate` | Create and apply a migration after editing `prisma/schema.prisma` |
+| `npm run db:deploy` | Apply committed migrations (production) |
+| `npm run db:seed` | Seed admin + content. Safe to re-run: never overwrites dashboard edits |
+| `npm run seed:ai-copy -- --mode translate --keys home. --dry-run` | AI translate/polish copy into the CMS. See `scripts/generate-ai-copy.ts` |
 
-## Learn More
+## Documentation
 
-To learn more about Next.js, take a look at the following resources:
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): how the code is organised and why
+- [docs/DATABASE_SCHEMA.md](docs/DATABASE_SCHEMA.md): every model and what edits it
+- [docs/SEO_AND_ANALYTICS.md](docs/SEO_AND_ANALYTICS.md): the SEO center, sitemap, structured data and the analytics pipeline
+- [docs/ADMIN_GUIDE.md](docs/ADMIN_GUIDE.md): how to use the dashboard, written for the site owner
+- [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md): Vercel + Supabase Pro, backups, PITR, scaling
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Content rules (from the brief)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Positioning: B2B Sales Architect, Revenue Systems Builder, Sales Educator.
+- No talent-placement messaging anywhere public. Top assessment scorers are flagged privately in the talent vault only.
+- Software/ERP brokerage appears only as one understated line under Services.
+- Impact metrics only; no raw client, partner or deal counts.
+- The Contact Orbit shows no name or monogram inside the orbit.
