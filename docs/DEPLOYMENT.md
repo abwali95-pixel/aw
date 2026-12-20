@@ -8,27 +8,27 @@
    - *Session pooler* or direct (port 5432) → `DIRECT_URL` (used for migrations only).
 3. **Storage:** create a **public** bucket (default name `public`). Copy the project URL → `SUPABASE_URL` and the `service_role` key → `SUPABASE_SERVICE_ROLE_KEY`. The service key stays server-side only (never in a `NEXT_PUBLIC_` variable).
 
-## 2. First migration and seed (from your computer)
+## 2. Tables and starting content
 
-```bash
-cp .env.example .env              # fill in the Supabase values, AUTH_SECRET, ADMIN_EMAIL, ADMIN_PASSWORD
-npm install
-npm run db:push                   # creates all tables in Supabase from prisma/schema.prisma
-npm run db:seed                   # admin user + starting content
-```
+For `yuvggjpwyzsoxjdanezv` this is already done: the tables were created through the Supabase connector (migration `init_schema`, Row Level Security on every table, no public policies, because the app reaches the database only from the server) and the public `public` bucket exists.
 
-`db:push` is the simplest way to create and later update the tables. If you prefer versioned migrations, switch to `npx prisma migrate dev` (needs permission to create a temporary shadow database) and commit `prisma/migrations/`.
+Nothing has to run from your computer:
+
+- **Admin account:** set `ADMIN_EMAIL` and `ADMIN_PASSWORD` (12+ characters) in Vercel. The first sign-in at `/admin` with exactly those details creates the admin, and only while no admin exists. Afterwards delete `ADMIN_PASSWORD` from Vercel and redeploy.
+- **Starting content:** the first admin visit fills every empty table with the content from the CV, then refreshes the site. Tables that already have rows are never touched.
+
+For a brand-new database elsewhere, run `npm run db:push` (creates the tables from `prisma/schema.prisma`) and optionally `npm run db:seed`. After a later schema change, run `npm run db:push` from your computer before deploying.
 
 ## 3. Vercel
 
 1. Import the GitHub repository. Framework: Next.js. Build command: default (`npm run build`, which runs `prisma generate`).
-2. Environment variables (Production and Preview): `DATABASE_URL`, `DIRECT_URL`, `AUTH_SECRET`, `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `SUPABASE_STORAGE_BUCKET`. `ADMIN_*` and `AI_*` are only needed where you run the seed or the AI script.
+2. Environment variables (Production and Preview): `DATABASE_URL`, `DIRECT_URL`, `AUTH_SECRET`, `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `SUPABASE_STORAGE_BUCKET`. `ADMIN_EMAIL` and `ADMIN_PASSWORD` for the first sign-in (delete the password afterwards). `AI_*` only where you run the AI script.
 3. Deploy, then add the domain `abdulrahmanwali.com` (and `www` redirecting to it) under **Domains**, and point DNS as Vercel shows. HTTPS is automatic.
-4. After you change `prisma/schema.prisma`, run `npm run db:push` from your computer before deploying.
 
 ## 4. After the first deploy
 
-- Sign in at `/admin`, change the password, upload the photo and CV.
+- Sign in at `/admin` (this creates the admin and installs the starting content), then delete `ADMIN_PASSWORD` in Vercel and redeploy.
+- Upload the photo and CV.
 - In **Settings**, confirm the site address is `https://abdulrahmanwali.com`.
 - Follow "After launch" in SEO_AND_ANALYTICS.md.
 

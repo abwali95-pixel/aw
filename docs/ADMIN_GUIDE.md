@@ -1,6 +1,6 @@
 # Admin guide
 
-Sign in at **/admin** with the email and password set when the site was seeded. Change the password in **Settings** after your first login. Every change you save shows on the public site straight away. The theme button at the bottom of the menu switches the dashboard between light and dark.
+Sign in at **/admin**. The very first sign-in uses `ADMIN_EMAIL` and `ADMIN_PASSWORD` from the hosting settings: it creates your account and fills the site with the starting content. Then delete `ADMIN_PASSWORD` from Vercel; you can change your password any time in **Settings**. Every change you save shows on the public site straight away. The theme button at the bottom of the menu switches the dashboard between light and dark.
 
 ## Overview
 - **Dashboard:** the last 30 days, a to-do list (photo, CV, Search Console), the newest messages, assessment results and invoice requests, and the SEO health score.

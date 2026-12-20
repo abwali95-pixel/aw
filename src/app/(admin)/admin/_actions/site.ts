@@ -1,5 +1,7 @@
 "use server";
 import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
+import { installStartingContent } from "@/lib/content/install";
 import { AuthError } from "next-auth";
 import bcrypt from "bcryptjs";
 import { z } from "zod";
@@ -19,16 +21,21 @@ export async function login(_prev: ActionState, form: FormData): Promise<ActionS
     await signIn("credentials", {
       email: form.get("email"),
       password: form.get("password"),
-      redirectTo: from.startsWith("/admin") && !from.startsWith("//") ? from : "/admin",
+      redirect: false,
     });
-    return null;
   } catch (error) {
     if (error instanceof AuthError) {
       await new Promise((r) => setTimeout(r, 600)); // slow down guessing
       return { ok: false, message: "Email or password is wrong." };
     }
-    throw error; // the success redirect is thrown as an error and must propagate
+    throw error;
   }
+  // Signed in. On a fresh database, install the starting content once, then refresh the public site.
+  if (!(await db.siteSettings.findUnique({ where: { id: "site" }, select: { id: true } }))) {
+    await installStartingContent(db);
+    revalidatePath("/", "layout");
+  }
+  redirect(from.startsWith("/admin") && !from.startsWith("//") ? from : "/admin");
 }
 
 export async function logout(): Promise<void> {
